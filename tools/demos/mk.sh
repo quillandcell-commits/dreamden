@@ -1,0 +1,1 @@
+for t in "$@"; do sh4-linux-gnu-gcc -ml -m4 -O2 -ffreestanding -fno-builtin -fno-pic -no-pie -mno-fdpic -static -nostdlib -ffast-math -fomit-frame-pointer -w -T link.ld -Wl,--build-id=none crt0.S dc.c $t.c -lgcc -o $t.elf && sh4-linux-gnu-objcopy -R .stack $t.elf 2>/dev/null; ls -l $t.elf; done

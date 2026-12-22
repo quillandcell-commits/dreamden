@@ -1,0 +1,22 @@
+Changes made for 128-Bit Den (Quill and Cell LLC), December 2026
+Based on Flycast v2.7, commit 5aa091fde632fb332c8d8c34e280d62dc951954c (GPL-2.0-or-later)
+https://github.com/flyinghead/flycast
+
+1. shell/libretro/libretro.cpp: retro_cheat_reset / retro_cheat_set are implemented (they were empty).
+2. core/cheats.h, core/cheats.cpp: CheatManager::clearUserCheats().
+3. shell/libretro/oslib.cpp: the frontend can name a game's memory card files ("den_vmu_basename").
+4. core/reios/reios_elf.cpp: homebrew .elf files are read through the storage layer.
+5. Folders not needed for the libretro OpenGL ES build were left out (SDL, Vulkan, desktop shells, tests, docs).
+6. CMakeLists.txt, core/deps/libchdr/CMakeLists.txt: shorter build folder name for zstd (Windows path limit).
+7. shell/libretro/libretro.cpp: on Android the machine is set up once per process, as on Linux (a second game crashed).
+8. core/rend/gles/gles.h: a vertex array is only deleted if it was created.
+9. shell/libretro/libretro.cpp: the machine memory is kept between games (the CPU objects keep its address, so a
+   later game crashed when something else had been placed there).
+10. core/reios/reios_elf.*, core/emulator.cpp: an .elf file is checked before the machine starts; a damaged one is refused.
+11. core/reios/reios.*, core/emulator.cpp: an error inside a BIOS call stops the CPU and is reported by the emulator thread
+    (an exception can't cross generated code on Android, so it ended the app).
+12. core/hw/maple/maple_devs.cpp: memory card writes are handed to the system at once.
+13. shell/libretro/den_disc.cpp (new), CMakeLists.txt: den_disc_info() reads a disc's product code and label picture without
+    starting it; and the core can't open network connections (socket, getaddrinfo and gethostbyname always fail).
+14. shell/libretro/libretro.cpp: the disc number is cleared when a game is unloaded (after a disc change the next playlist
+    didn't open), and a reset starts the disc that is in the drive instead of the first one.
