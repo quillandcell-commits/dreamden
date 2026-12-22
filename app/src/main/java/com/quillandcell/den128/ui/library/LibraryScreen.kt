@@ -102,7 +102,7 @@ fun LibraryScreen(onPlay: (Long) -> Unit, onOpenSettings: () -> Unit, onBack: ((
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text(if (onBack != null) "My library" else "128-Bit Den") },
+                title = { Text(if (onBack != null) "My library" else "DreamDen") },
                 navigationIcon = {
                     if (onBack != null) IconButton(modifier = Modifier.focusOutline(), onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -274,9 +274,9 @@ private fun EmptyLibrary(onAddFolder: () -> Unit) {
         Column(Modifier.widthIn(max = 480.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text("💿", style = MaterialTheme.typography.displayLarge)
-            Text("Point 128-Bit Den at your games", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Text("Point DreamDen at your games", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Text(
-                "Choose the folder where you keep your own game backups. 128-Bit Den reads " +
+                "Choose the folder where you keep your own game backups. DreamDen reads " +
                     ".chd, .gdi, .cdi, .cue/.bin, .m3u, .elf, .zip and .7z files, and groups multi-disc games automatically. " +
                     "Nothing is copied and no storage permission is needed.",
                 style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,

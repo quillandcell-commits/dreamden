@@ -212,7 +212,7 @@ private fun Header(onOpenSettings: () -> Unit) {
             Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.fillMaxSize())
         }
         Column(Modifier.weight(1f)) {
-            Text("128-Bit Den", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
+            Text("DreamDen", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
                 modifier = Modifier.semantics { heading() })
             Text(greeting(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -310,7 +310,7 @@ private fun isBlank(b: Bitmap): Boolean {
 private fun WelcomeCard(onAddFolder: () -> Unit, focus: FocusRequester) {
     Card(shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Point 128-Bit Den at your games", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text("Point DreamDen at your games", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Text("Choose the folder where you keep your own game backups (.chd, .gdi, .cdi, .cue/.bin, .m3u, .elf, .zip or .7z). " +
                 "Sub-folders are fine, and nothing is copied.", style = MaterialTheme.typography.bodyMedium)
             Button(onClick = onAddFolder, colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Navy),

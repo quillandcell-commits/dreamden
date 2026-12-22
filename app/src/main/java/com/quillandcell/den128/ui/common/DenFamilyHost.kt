@@ -17,7 +17,7 @@ import com.quillandcell.den128.den.DenFamily
 
 /*
  * Hosts the shared "More from the Den" views (den/DenFamily.kt, identical in every Den app)
- * inside 128-Bit Den's Compose screens. DenFamily.kt itself stays untouched; 128-Bit Den-only
+ * inside DreamDen's Compose screens. DenFamily.kt itself stays untouched; DreamDen-only
  * extras (theme colours, controller focus) live here.
  */
 
@@ -25,7 +25,7 @@ import com.quillandcell.den128.den.DenFamily
 private fun denStyle(onCard: Boolean = false): DenFamily.Style {
     val c = MaterialTheme.colorScheme
     return DenFamily.Style(
-        // Home: same colour as 128-Bit Den's tiles. Settings rows sit inside a card, so they use the page colour.
+        // Home: same colour as DreamDen's tiles. Settings rows sit inside a card, so they use the page colour.
         surface = (if (onCard) c.surface else c.surfaceContainerHighest).toArgb(),
         text = c.onSurface.toArgb(),
         textDim = c.onSurfaceVariant.toArgb(),
@@ -73,7 +73,7 @@ fun DenSettingsRows(modifier: Modifier = Modifier) {
     ) }
 }
 
-/** Makes every tappable card reachable with the D-pad, with a focus ring like the rest of 128-Bit Den. */
+/** Makes every tappable card reachable with the D-pad, with a focus ring like the rest of DreamDen. */
 private fun controllerFriendly(v: View, ringColor: Int, radiusDp: Int) {
     if (v.isClickable) {
         v.isFocusable = true

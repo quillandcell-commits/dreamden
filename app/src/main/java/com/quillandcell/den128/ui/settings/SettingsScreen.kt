@@ -280,7 +280,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLicenses: () -> Unit) {
                             when {
                                 !auto.hasTarget -> "Pick where backups go. A folder keeps the last ${auto.keep} backups; " +
                                     "Google Drive works as a single file that's replaced each time (Drive uploads it — " +
-                                    "128-Bit Den never uploads your backups itself)."
+                                    "DreamDen never uploads your backups itself)."
                                 auto.folder != null -> "Saving to folder \"${autoTargetName ?: "chosen folder"}\" — keeps the last ${auto.keep}."
                                 else -> "Saving to \"${autoTargetName ?: "chosen file"}\" — replaced each time."
                             },
@@ -293,7 +293,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLicenses: () -> Unit) {
                             OutlinedButton(onClick = { autoFolderPicker.launchSafely(context, null) }, modifier = Modifier.focusOutline()) {
                                 Text("Choose folder…")
                             }
-                            OutlinedButton(onClick = { autoFilePicker.launchSafely(context, "128-Bit Den backup.zip") }, modifier = Modifier.focusOutline()) {
+                            OutlinedButton(onClick = { autoFilePicker.launchSafely(context, "DreamDen backup.zip") }, modifier = Modifier.focusOutline()) {
                                 Text("Use one file (Drive)…")
                             }
                             if (auto.hasTarget) FilledTonalButton(
@@ -416,8 +416,8 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLicenses: () -> Unit) {
                     }
 
                     Section("Launch from ES-DE, Daijisho, Beacon") {
-                        Text("Frontends can start games straight into 128-Bit Den. Add 128-Bit Den as a custom emulator in your " +
-                            "frontend with these details, and add the same game folder here in 128-Bit Den once.",
+                        Text("Frontends can start games straight into DreamDen. Add DreamDen as a custom emulator in your " +
+                            "frontend with these details, and add the same game folder here in DreamDen once.",
                             style = MaterialTheme.typography.bodySmall)
                         SelectionContainer {
                             Text("Package: ${context.packageName}\nActivity: com.quillandcell.den128.MainActivity\n" +
@@ -436,10 +436,10 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLicenses: () -> Unit) {
                         OutlinedButton(onClick = onOpenLicenses, modifier = Modifier.focusOutline().fillMaxWidth()) { Text("Open-source licenses") }
                         OutlinedButton(onClick = {
                             val i = android.content.Intent(android.content.Intent.ACTION_SENDTO,
-                                android.net.Uri.parse("mailto:support@quillandcell.com?subject=" + android.net.Uri.encode("128-Bit Den $version")))
+                                android.net.Uri.parse("mailto:support@quillandcell.com?subject=" + android.net.Uri.encode("DreamDen $version")))
                             runCatching { context.startActivity(i) }
                         }, modifier = Modifier.focusOutline().fillMaxWidth()) { Text("Contact support") }
-                        Text("128-Bit Den $version · Quill and Cell LLC", style = MaterialTheme.typography.bodySmall)
+                        Text("DreamDen $version · Quill and Cell LLC", style = MaterialTheme.typography.bodySmall)
                         Text("No ads, no tracking, no accounts. The internet is used only to download cover art, and only if you allow it. " +
                             "No games, BIOS or box art are included — use your own legally obtained files.",
                             style = MaterialTheme.typography.bodySmall)

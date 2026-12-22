@@ -32,3 +32,4 @@ store-assets/screenshots/raw/
 /third_party/flycast/core/version.h
 /review/
 /build/
+__pycache__/

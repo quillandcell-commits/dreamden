@@ -152,7 +152,7 @@ fun AppRoot() {
         AlertDialog(
             onDismissRequest = { notInLibrary = null; activity.finish() },
             title = { Text("Add this game's folder") },
-            text = { Text("128-Bit Den can only open games in folders you've added. Add the folder that holds this " +
+            text = { Text("DreamDen can only open games in folders you've added. Add the folder that holds this " +
                 "game — you only need to do this once — and it'll start right away.") },
             confirmButton = {
                 TextButton(onClick = {

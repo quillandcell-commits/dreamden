@@ -129,7 +129,7 @@ class MemoryCardManager(context: Context, private val paths: CorePaths) {
 
     /** Suggested name for the all-cards backup. */
     fun exportAllName(): String =
-        "128-Bit Den memory cards " + java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) + ".zip"
+        "DreamDen memory cards " + java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) + ".zip"
 
     private fun java.io.InputStream.readBytes(limit: Int): ByteArray {
         val out = java.io.ByteArrayOutputStream()

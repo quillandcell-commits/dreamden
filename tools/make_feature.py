@@ -12,6 +12,6 @@ card("orbit",330*S,-7,470*S,215*S); card("isle",350*S,5,690*S,225*S); card("race
 ic=Image.open(icon).convert("RGB").resize((132*S,132*S),Image.LANCZOS); m=Image.new("L",ic.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,ic.width-1,ic.height-1),30*S,fill=255)
 d=ImageDraw.Draw(bg); d.rounded_rectangle((52*S,50*S,190*S,188*S),33*S,fill=(243,238,226)); bg.paste(ic,(55*S,53*S),m)
 f=lambda n,s:ImageFont.truetype(F+n+".ttf",s*S)
-d.text((52*S,205*S),"128-Bit Den",font=f("ExtraBold",70),fill=(243,238,226)); d.text((55*S,300*S),"Your disc library,",font=f("Medium",33),fill=(242,179,61)); d.text((55*S,340*S),"sharp and simple.",font=f("Medium",33),fill=(242,179,61))
+d.text((52*S,205*S),"DreamDen",font=f("ExtraBold",70),fill=(243,238,226)); d.text((55*S,300*S),"Your disc library,",font=f("Medium",33),fill=(242,179,61)); d.text((55*S,340*S),"sharp and simple.",font=f("Medium",33),fill=(242,179,61))
 d.text((55*S,402*S),"4x resolution · save states",font=f("Regular",22),fill=(176,208,208)); d.text((55*S,432*S),"controllers · widescreen",font=f("Regular",22),fill=(176,208,208))
 bg.resize((1024,500),Image.LANCZOS).save(out)

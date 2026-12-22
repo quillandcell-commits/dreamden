@@ -5,14 +5,14 @@ rem   build = test version + unit tests     test = run the app on its own hidden
 rem   release = signed bundle for Google Play
 setlocal
 cd /d "%~dp0"
-title 128-Bit Den build helper
+title DreamDen build helper
 if not exist _work mkdir _work
 set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
 set "SDK=%LOCALAPPDATA%\Android\Sdk"
 set "ADB=%SDK%\platform-tools\adb.exe"
 set "DEV=emulator-5586"
 set "ANDROID_SERIAL=%DEV%"
-echo 128-Bit Den build helper. Leave this window open. Close it to stop.
+echo DreamDen build helper. Leave this window open. Close it to stop.
 >_work\helper.txt echo WAITING
 :loop
 if not exist _work\next.txt (

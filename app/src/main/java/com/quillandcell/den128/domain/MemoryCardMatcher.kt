@@ -1,10 +1,10 @@
 package com.quillandcell.den128.domain
 
 /**
- * Matches memory card files from another emulator (or a 128-Bit Den export) to games in the
+ * Matches memory card files from another emulator (or a DreamDen export) to games in the
  * library, by name (pure, unit-tested). Handles:
  *  - Flycast / RetroArch per-game cards: "Legend of X (USA).A1.bin"
- *  - 128-Bit Den's own export: "Legend of X_ Part 2.bin"  (title with unsafe characters as "_")
+ *  - DreamDen's own export: "Legend of X_ Part 2.bin"  (title with unsafe characters as "_")
  *  - product codes: "T-1234M.A1.bin" (when the game's code is known)
  * Only the first card (A1) is matched; cards in other ports or slots are reported, not imported.
  */

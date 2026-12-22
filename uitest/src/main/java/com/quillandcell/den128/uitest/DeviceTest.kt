@@ -180,7 +180,13 @@ class DeviceTest : Driver() {
         d.setOrientationNatural()
         val titles = File(ctx.getExternalFilesDir(null), "titles.txt").readLines().filter { it.isNotBlank() }
         val pictures = ArrayList<Pair<String, Bitmap>>()
-        step("start") {
+        if (phone) step("start on a phone that is in use") {
+            launch(); Thread.sleep(6000)
+            for (i in 1..5) try { d.findObject(By.text("No thanks"))?.click(); break } catch (e: StaleObjectException) { Thread.sleep(1000) }
+            Thread.sleep(2500)
+            text("My library", 15000).click(); Thread.sleep(3000)
+            addFolder("DenFormats", button = if (d.findObject(By.textContains("Add game folder")) != null) "Add game folder" else "Add folder", done = "Found ${titles.size} games.")
+        } else step("start") {
             launch(); (d.wait(Until.findObject(By.text("No thanks")), 60000) ?: error("no cover question")).click(); Thread.sleep(1500)
             addFolder("DenFormats"); val got = d.findObject(By.text(Pattern.compile("[0-9]+ games ready"))).text
             log("     $got"); check(got == "${titles.size} games ready") { "expected ${titles.size}, got $got" }
@@ -215,6 +221,11 @@ class DeviceTest : Driver() {
             }
             File(dir, "sheet_$i.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
+        if (phone) step("take the test folder out again") { launch(); desc("Settings").click(); Thread.sleep(1000)
+            var b: androidx.test.uiautomator.UiObject2? = null
+            for (i in 0 until 12) { b = d.findObject(By.desc("Remove DenFormats")); if (b != null) break; d.findObjects(By.scrollable(true)).lastOrNull()?.scroll(Direction.DOWN, 0.4f); Thread.sleep(300) }
+            (b ?: error("no remove button")).click(); check(d.wait(Until.gone(By.desc("Remove DenFormats")), 10000)) { "still there" }
+            launch(); d.pressHome() }
         finish()
     }
 

@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.sp
 private data class Notice(val name: String, val license: String, val asset: String, val url: String)
 
 private val NOTICES = listOf(
-    Notice("128-Bit Den and Flycast (libretro core)", "GPL-2.0-or-later", "licenses/GPL-2.0.txt",
+    Notice("DreamDen and Flycast (libretro core)", "GPL-2.0-or-later", "licenses/GPL-2.0.txt",
         "https://github.com/flyinghead/flycast"),
     Notice("Libraries built into the core", "BSD, MIT, zlib, LGPL and similar", "licenses/core_libraries.txt",
         "https://github.com/flyinghead/flycast"),
@@ -57,7 +57,7 @@ private val NOTICES = listOf(
 )
 
 /** Where THIS app's complete corresponding source is published (create before release). */
-const val APP_SOURCE_URL = "https://github.com/quillandcell-commits/den128"
+const val APP_SOURCE_URL = "https://github.com/quillandcell-commits/dreamden"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,8 +78,8 @@ fun LicensesScreen(onBack: () -> Unit) {
             item {
                 Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(16.dp)) {
                     Text(
-                        "128-Bit Den includes the Flycast emulator core and other free software. " +
-                            "128-Bit Den itself is free software too: you may get, study, modify and share its " +
+                        "DreamDen includes the Flycast emulator core and other free software. " +
+                            "DreamDen itself is free software too: you may get, study, modify and share its " +
                             "complete source code under the GNU GPL.",
                         style = MaterialTheme.typography.bodyMedium,
                     )

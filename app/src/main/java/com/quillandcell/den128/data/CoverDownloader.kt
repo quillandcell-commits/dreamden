@@ -9,7 +9,7 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
 /**
- * The only code in 128-Bit Den that uses the network: it fetches one cover picture by its name.
+ * The only code in DreamDen that uses the network: it fetches one cover picture by its name.
  * Nothing about the player, the phone or the files is sent, no cookies are kept, and redirects
  * to other addresses are not followed.
  */

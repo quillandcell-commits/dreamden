@@ -31,7 +31,7 @@ class BackupManager(
     data class Summary(val cards: Int, val states: Int, val skipped: Int = 0, val waitingForGames: Int = 0, val cheats: Int = 0)
 
     fun backupName(): String =
-        "128-Bit Den backup " + java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) + ".zip"
+        "DreamDen backup " + java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) + ".zip"
 
     suspend fun backup(dest: Uri): Result<Summary> = withContext(Dispatchers.IO) {
         runCatching {

@@ -32,8 +32,8 @@ set "VAR=debug"
 set "CLS=DeviceTest"
 if exist _work\class.txt set /p CLS=<_work\class.txt
 if exist _work\variant.txt set /p VAR=<_work\variant.txt
-"%ADB%" -s %DEV% uninstall com.quillandcell.den128.test >> _work\run.log 2>&1
-"%ADB%" -s %DEV% uninstall com.quillandcell.den128 >> _work\run.log 2>&1
+"%ADB%" -s %DEV% uninstall com.quillandcell.dreamden.test >> _work\run.log 2>&1
+"%ADB%" -s %DEV% uninstall com.quillandcell.dreamden >> _work\run.log 2>&1
 "%ADB%" -s %DEV% install -r app\build\outputs\apk\%VAR%\app-%VAR%.apk >> _work\run.log 2>&1
 "%ADB%" -s %DEV% install -r -g uitest\build\outputs\apk\debug\uitest-debug.apk >> _work\run.log 2>&1
 "%ADB%" -s %DEV% shell mkdir -p /sdcard/Download/DenDemos >> _work\run.log 2>&1

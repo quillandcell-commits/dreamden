@@ -103,7 +103,7 @@ class ZipCache(context: Context) {
                     is IOException -> UnzipError(when {
                         e.message?.contains("ENOSPC") == true -> "The phone ran out of space while unzipping."
                         sevenZip && e.message?.contains("Unsupported", ignoreCase = true) == true ->
-                            "This 7z file uses a compression method 128-Bit Den can't unpack. Re-compress it with standard " +
+                            "This 7z file uses a compression method DreamDen can't unpack. Re-compress it with standard " +
                                 "LZMA2, or convert the game to CHD."
                         sevenZip -> "This 7z file is damaged or incomplete."
                         else -> "Couldn't read the zip file."

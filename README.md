@@ -1,4 +1,4 @@
-# 128-Bit Den
+# DreamDen
 
 Bring-your-own-files emulator for the disc games of the 128-bit era, for Android phones, tablets, handhelds and TV.
 Built on the Flycast libretro core. No BIOS, games or box art are included.

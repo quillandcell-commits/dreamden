@@ -8,7 +8,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 
 /**
- * The 128-Bit Den backup .zip (pure JVM, unit-tested):
+ * The DreamDen backup .zip (pure JVM, unit-tested):
  *
  *   backup.properties                 format=1, app id, app version, time   (required)
  *   memcards/<card>.A1.bin             raw 128 KB memory cards
@@ -24,7 +24,7 @@ object BackupFormat {
     const val MANIFEST = "backup.properties"
     const val CHEATS = "cheats.tsv"
     const val FORMAT = 1
-    const val APP_ID = "com.quillandcell.den128"
+    const val APP_ID = "com.quillandcell.dreamden"
 
     const val MAX_STATE = 96L * 1024 * 1024      // a state is ~28 MB
     const val MAX_PNG = 2L * 1024 * 1024
@@ -72,7 +72,7 @@ object BackupFormat {
 
     /**
      * Streams [input] into [staging] (which should be empty), enforcing the allowlist and caps.
-     * @throws Invalid if this isn't a 128-Bit Den backup or breaks a limit.
+     * @throws Invalid if this isn't a DreamDen backup or breaks a limit.
      */
     fun extract(input: InputStream, staging: File): Extracted {
         val root = staging.canonicalFile.apply { mkdirs() }
@@ -105,10 +105,10 @@ object BackupFormat {
                 zip.closeEntry()
             }
         }
-        val manifestFile = files[MANIFEST] ?: throw Invalid("That file isn't a 128-Bit Den backup.")
+        val manifestFile = files[MANIFEST] ?: throw Invalid("That file isn't a DreamDen backup.")
         val manifest = parseManifest(manifestFile.readText()) ?: throw Invalid("That backup's description is damaged.")
         if (manifest.app != APP_ID) throw Invalid("That backup is from a different app.")
-        if (manifest.format > FORMAT) throw Invalid("That backup was made by a newer 128-Bit Den. Update the app first.")
+        if (manifest.format > FORMAT) throw Invalid("That backup was made by a newer DreamDen. Update the app first.")
         return Extracted(manifest, files - MANIFEST, skipped, total)
     }
 }

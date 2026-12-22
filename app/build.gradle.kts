@@ -25,11 +25,11 @@ android {
     defaultConfig {
         // The applicationId is permanent once published,
         // so it deliberately avoids console names.
-        applicationId = "com.quillandcell.den128"
+        applicationId = "com.quillandcell.dreamden"
         minSdk = 26
         targetSdk = 36 // Google Play requires Android 16 for new apps
-        versionCode = 4
-        versionName = "1.1.2"
+        versionCode = 5
+        versionName = "1.1.3"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64")

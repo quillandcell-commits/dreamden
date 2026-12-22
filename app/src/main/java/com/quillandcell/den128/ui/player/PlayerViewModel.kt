@@ -222,7 +222,7 @@ class PlayerViewModel(
                     rumble.apply(strong, weak, pad, allowPhone = port == 0 && pad == null && c.rumbleOnPhone)
                 }
                 if (s.graphicsFailed) {
-                    _state.update { it.copy(running = false, error = "This device couldn't start OpenGL ES 3 graphics, which 128-Bit Den needs.") }
+                    _state.update { it.copy(running = false, error = "This device couldn't start OpenGL ES 3 graphics, which DreamDen needs.") }
                     break
                 }
                 val stopped = s.coreError

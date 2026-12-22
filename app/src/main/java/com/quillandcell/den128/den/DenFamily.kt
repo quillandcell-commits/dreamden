@@ -55,7 +55,8 @@ object DenFamily {
         DenApp("megaden", "com.quillandcell.megaden", "Mega Den", "Plays your .md, .gen and .smd games", listed = true),
         DenApp("den64", "com.quillandcell.den64", "Den64", "Plays your .z64, .n64 and .v64 games", listed = true),
         DenApp("discden", "com.quillandcell.discden", "Disc Den", "Plays your .cue, .chd and .pbp disc games", listed = true),
-        DenApp("den128", "com.quillandcell.den128", "128-Bit Den", "Plays your .gdi, .cdi and .chd disc games", listed = true)
+        DenApp("portableden", "com.quillandcell.portableden", "Portable Den", "Plays your .iso, .cso and .chd handheld games", listed = true),
+        DenApp("den128", "com.quillandcell.dreamden", "DreamDen", "Plays your .gdi, .cdi and .chd disc games", listed = true)
     )
 
     /** Colors so each app can match its own theme. */

@@ -14,7 +14,7 @@ fun <I> ActivityResultLauncher<I>.launchSafely(context: Context, input: I) {
     try {
         launch(input)
     } catch (e: ActivityNotFoundException) {
-        Toast.makeText(context, "This device has no file picker, so 128-Bit Den can't open files here. " +
+        Toast.makeText(context, "This device has no file picker, so DreamDen can't open files here. " +
             "Installing a Files app (e.g. \"Files by Google\") usually adds one.", Toast.LENGTH_LONG).show()
     }
 }

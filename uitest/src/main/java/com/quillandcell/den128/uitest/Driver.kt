@@ -18,10 +18,12 @@ abstract class Driver {
     protected val inst = InstrumentationRegistry.getInstrumentation()
     protected val ctx = inst.context
     protected val d = UiDevice.getInstance(inst)
-    protected val pkg = "com.quillandcell.den128"
+    protected val pkg = "com.quillandcell.dreamden"
     protected val dir = File(ctx.getExternalFilesDir(null), "shots").apply { deleteRecursively(); mkdirs() }
     protected val report = File(dir, "report.txt")
     protected var failures = 0
+    /** Set when the test runs on somebody's own phone: nothing is reset, and waits are shorter. */
+    protected val phone = InstrumentationRegistry.getArguments().getString("phone") != null
     init {
         d.wakeUp(); d.executeShellCommand("wm dismiss-keyguard"); d.executeShellCommand("svc power stayon true"); d.executeShellCommand("settings put system screen_off_timeout 1800000")
         Thread.sleep(1000)
@@ -111,7 +113,7 @@ abstract class Driver {
             Thread.sleep(300)
         }
         desc("Menu", 1000)
-        Thread.sleep(7000)
+        Thread.sleep(if (phone) 3500 else 7000)
     }
     protected fun leave() { d.pressBack(); Thread.sleep(800); d.pressBack(); d.wait(Until.hasObject(By.desc("Sort games")), 10000) }
     protected fun menu() {
@@ -128,11 +130,11 @@ abstract class Driver {
 
     /** Adds Download/[path] through Android's own folder picker. */
     protected fun addFolder(vararg path: String, button: String = "Add game folder", done: String? = null) {
-        (d.wait(Until.findObject(By.text(button)), 4000) ?: desc(button)).click()
+        (d.wait(Until.findObject(By.textContains(button)), 4000) ?: desc(button)).click()
         check(d.wait(Until.hasObject(By.pkg(Pattern.compile("com\\.(google\\.)?android\\.documentsui"))), 15000)) { "folder picker didn't open" }
         if (d.wait(Until.findObject(By.text("Download")), 6000) == null) {
             (d.findObject(By.desc("Show roots")) ?: error("no roots button")).click(); Thread.sleep(1000)
-            d.findObjects(By.text(Pattern.compile("(?i).*(sdk|phone|storage|pixel).*"))).last().click(); Thread.sleep(1500)
+            d.findObjects(By.text(Pattern.compile("(?i).*(sdk|phone|storage|pixel|oneplus|cph).*"))).last().click(); Thread.sleep(1500)
         }
         for (f in listOf("Download", *path)) { text(f).click(); Thread.sleep(1200) }
         text2("(?i)use this folder").click(); text2("(?i)allow").click()

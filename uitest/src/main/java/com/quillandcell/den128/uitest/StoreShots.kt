@@ -49,4 +49,10 @@ class StoreShots : Driver() {
         step("sea") { d.setOrientationNatural(); launch(); start("Coral Drift"); sharp(); d.setOrientationLeft(); Thread.sleep(6000); shot("sea"); d.setOrientationNatural() }
         log("done, $failures failed")
     }
+
+    /** Only the library picture (a redraw can interrupt it in [capture]). */
+    @Test fun libraryOnly() {
+        d.setOrientationNatural(); launch(); text("No thanks", 20000).click(); addFolder("DenStore")
+        step("library") { Thread.sleep(8000); launch(); Thread.sleep(3000); text("My library", 15000).click(); Thread.sleep(6000); shot("library") }
+    }
 }

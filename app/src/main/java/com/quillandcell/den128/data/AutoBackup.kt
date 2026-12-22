@@ -16,7 +16,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * Automatic backups that never touch the network: 128-Bit Den writes the same .zip as
+ * Automatic backups that never touch the network: DreamDen writes the same .zip as
  * Settings > Back up into a place the player picked once, and Android's storage framework does
  * the rest (a Google Drive file is uploaded by the Drive app, a OneDrive/Dropbox folder by theirs).
  *
@@ -137,7 +137,7 @@ class AutoBackup(context: Context, private val backups: BackupManager, private v
     }
 
     private fun friendly(e: Throwable): String = when (e) {
-        is SecurityException -> "128-Bit Den lost access to the backup location. Choose it again."
+        is SecurityException -> "DreamDen lost access to the backup location. Choose it again."
         else -> e.message ?: "Backup failed"
     }
 
@@ -169,6 +169,6 @@ class AutoBackup(context: Context, private val backups: BackupManager, private v
     }
 
     companion object {
-        const val PREFIX = "128-Bit Den auto-backup "
+        const val PREFIX = "DreamDen auto-backup "
     }
 }
